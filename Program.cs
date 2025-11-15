@@ -8,6 +8,8 @@ using AprendizadoVerticalSlice.Funcionalidades.Produtos.ObterProdutoPorId;
 using AprendizadoVerticalSlice.Funcionalidades.Produtos.CriarProduto;
 using AprendizadoVerticalSlice.Funcionalidades.Produtos.AtualizarProduto;
 using AprendizadoVerticalSlice.Funcionalidades.Produtos.ExcluirProduto;
+using AprendizadoVerticalSlice.Funcionalidades.Categorias.ObterCategoriaPorId;
+
 
 // Importações para os Handlers de Categorias
 using AprendizadoVerticalSlice.Funcionalidades.Categorias.ObterTodasCategorias;
@@ -39,6 +41,8 @@ builder.Services.AddScoped<ExcluirProdutoHandler>();
 // Registro dos Handlers de Categorias
 builder.Services.AddScoped<ObterTodasCategoriasHandler>();
 builder.Services.AddScoped<CriarCategoriaHandler>();
+builder.Services.AddScoped<ObterCategoriaPorIdHandler>();
+
 
 var app = builder.Build();
 
@@ -69,5 +73,6 @@ app.MapExcluirProduto();
 // Mapeamento dos endpoints de Categorias
 app.MapObterTodasCategorias();
 app.MapCriarCategoria();
+app.MapObterCategoriaPorId();
 
 app.Run();
